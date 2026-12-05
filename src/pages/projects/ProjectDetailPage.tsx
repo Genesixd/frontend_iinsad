@@ -6,6 +6,7 @@ import { createVersion, deleteDraft, fetchProject, submitVersion, type ProjectDe
 import { useAuth } from '../../auth/useAuth'
 import { DataTable, type Column } from '../../components/ui/DataTable'
 import { roleCanAccess } from '../../config/navigation'
+import { messagesFrom } from '../../lib/errors'
 import {
   TEXT_FIELDS, VERSION_TYPE_LABELS, formatDate, formatDateTime, missingToSend, versionHistory, type VersionEntry,
 } from '../../lib/proposal'
@@ -14,11 +15,6 @@ import { StateTag } from './ProjectsPage'
 import { TeamSection } from './TeamSection'
 
 type Problems = { area: 'version' | 'team'; messages: string[] } | null
-
-const messagesFrom = (failure: unknown): string[] => {
-  if (failure instanceof ApiError && Object.keys(failure.fields).length > 0) return Object.values(failure.fields).flat()
-  return [failure instanceof Error ? failure.message : 'No se pudo completar la acción.']
-}
 
 export function ProjectDetailPage() {
   const { id } = useParams()
@@ -120,10 +116,11 @@ export function ProjectDetailPage() {
       <div className="detail-span"><dt>Líneas de investigación</dt><dd>{project.lineas.map(line => `${line.codigo} · ${line.nombre}`).join('; ') || '—'}</dd></div>
       <div><dt>Referencia institucional</dt><dd>{project.referencia_institucional || '—'}</dd></div>
       <div><dt>Registrado</dt><dd>{formatDateTime(project.creado_en)}</dd></div>
+      <div><dt>Evaluación</dt><dd><Link className="table-link" to={`/proyectos/${project.id}/revision`}>Revisión y avales</Link></dd></div>
     </dl></div>
 
-    {!project.anulado && project.estado_propuesta === 'EN_REVISION' && <div className="info-banner">La propuesta está en revisión: la versión enviada no se puede modificar. La resolución llegará con el módulo de evaluación (M03).</div>}
-    {!project.anulado && project.estado_propuesta === 'EN_CORRECCION' && <div className="info-banner">Hay una corrección en preparación. La versión enviada se conserva sin cambios.</div>}
+    {!project.anulado && project.estado_propuesta === 'EN_REVISION' && <div className="info-banner">La propuesta está en revisión: la versión enviada no se puede modificar. <Link className="table-link" to={`/proyectos/${project.id}/revision`}>Ver la revisión</Link></div>}
+    {!project.anulado && project.estado_propuesta === 'EN_CORRECCION' && <div className="info-banner">Hay una corrección en preparación. La versión enviada se conserva sin cambios. <Link className="table-link" to={`/proyectos/${project.id}/revision`}>Responder observaciones</Link></div>}
 
     {!selected ? <div className="message-panel stack-gap">No hay versiones que puedas consultar.</div> : <>
       <section className="data-card stack-gap" aria-label="Contenido de la propuesta">

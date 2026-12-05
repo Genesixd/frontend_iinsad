@@ -65,7 +65,7 @@ export function ProjectsPage() {
 
   const filtered = !!(filters.search || filters.estado || filters.unidad || filters.persona)
   const emptyText = filtered ? 'No hay proyectos que coincidan con los filtros.'
-    : role === 'CTC' ? 'Todavía no tienes propuestas designadas. La designación de revisores llega con el módulo de evaluación (M03).'
+    : role === 'CTC' ? 'Todavía no tienes propuestas designadas. Las que Dirección te asigne aparecerán aquí y en Evaluaciones.'
       : 'Todavía no hay proyectos que puedas consultar.'
 
   const columns: Column<ProjectRow>[] = [

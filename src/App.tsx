@@ -4,6 +4,8 @@ import { AppShell } from './components/layout/AppShell'
 import { NAVIGATION } from './config/navigation'
 import { DashboardPage } from './pages/DashboardPage'
 import { AuditPage } from './pages/AuditPage'
+import { EvaluationsPage } from './pages/evaluation/EvaluationsPage'
+import { ExpedientPage } from './pages/evaluation/ExpedientPage'
 import { LoginPage } from './pages/LoginPage'
 import { ModulePage } from './pages/ModulePage'
 import { ProjectDetailPage } from './pages/projects/ProjectDetailPage'
@@ -22,7 +24,10 @@ export default function App() {
         <Route path="/auditoria" element={<AuditPage/>}/>
         <Route path="/proyectos" element={<ProjectsPage/>}/>
         <Route path="/proyectos/:id" element={<ProjectDetailPage/>}/>
-        {NAVIGATION.filter(item => !['/inicio', '/proyectos', '/usuarios', '/unidades', '/auditoria'].includes(item.path)).map(item => <Route key={item.path} path={item.path} element={<ModulePage path={item.path}/>}/>)}
+        <Route path="/proyectos/:id/revision" element={<ExpedientPage module="/proyectos"/>}/>
+        <Route path="/evaluaciones" element={<EvaluationsPage/>}/>
+        <Route path="/evaluaciones/:id" element={<ExpedientPage module="/evaluaciones"/>}/>
+        {NAVIGATION.filter(item => !['/inicio', '/proyectos', '/evaluaciones', '/usuarios', '/unidades', '/auditoria'].includes(item.path)).map(item => <Route key={item.path} path={item.path} element={<ModulePage path={item.path}/>}/>)}
         <Route path="*" element={<Navigate to="/inicio" replace/>}/>
       </Route>
     </Route>

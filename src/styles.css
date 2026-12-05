@@ -85,3 +85,9 @@
 .team-card td:first-child{min-width:180px}
 .member-form{border-top:1px solid #edf2f4;padding:20px 25px 24px}.member-form h4{font-size:14px;color:#294457;margin-bottom:14px}.member-form .primary-button{padding:11px 18px}
 @media(max-width:610px){.card-body,.member-form{padding-left:16px;padding-right:16px}.card-note{margin-left:16px;margin-right:16px}.data-card-head{flex-wrap:wrap}}
+
+/* ---- Evaluación (M03) ---- */
+.card-note.alert-flush{margin:0 0 14px}
+/* Sin esto, un selector de archivo ensancha su columna y el formulario se sale de la tarjeta en móvil. */
+.form-grid>*{min-width:0}.field input[type=file]{max-width:100%;min-width:0}
+@media(max-width:610px){.form-grid{grid-template-columns:minmax(0,1fr)}}

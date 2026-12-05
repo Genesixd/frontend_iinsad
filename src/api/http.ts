@@ -33,6 +33,11 @@ const FIELD_LABELS: Record<string, string> = {
   funcion: 'Función', funciones: 'Responsabilidades', procedencia: 'Procedencia', lineas: 'Líneas',
   investigador_principal: 'Investigador principal', referencia_institucional: 'Referencia institucional', search: 'Búsqueda',
   identificador_institucional: 'Identificador institucional', is_active: 'Cuenta activa',
+  version: 'Versión', resultado: 'Resultado', fundamento: 'Fundamento', observaciones: 'Observaciones',
+  respuesta: 'Respuesta', revision: 'Revisión', etapa: 'Etapa', punto_observado: 'Punto observado',
+  descripcion: 'Descripción', plazo_subsanacion: 'Plazo de subsanación', tipo: 'Tipo',
+  numero_resolucion: 'Número', fecha_emision: 'Fecha de emisión', organo_emisor: 'Órgano emisor',
+  referencia_expediente: 'Referencia del expediente', archivo: 'Archivo',
 }
 
 // Django devuelve `{detail}` o `{campo: ["mensaje"]}` (y anidado: `{persona: {campo: [...]}}`).
@@ -71,7 +76,8 @@ const NO_CONNECTION = 'No se pudo conectar con Django. Verifica que el backend e
 
 export async function apiRequest<T>(path: string, options: RequestInit = {}, accessToken?: string): Promise<T> {
   const headers = new Headers(options.headers)
-  if (!headers.has('Content-Type') && options.body) headers.set('Content-Type', 'application/json')
+  // Con FormData (subida de archivos) el navegador pone el Content-Type con su separador.
+  if (!headers.has('Content-Type') && options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json')
   if (accessToken) headers.set('Authorization', `Bearer ${accessToken}`)
   let response: Response
   try {
